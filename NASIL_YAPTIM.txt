@@ -1,0 +1,39 @@
+PIXELSHIFT — NASIL YAPTIM? (KISA ÖZET)
+=====================================
+
+NE?
+Windows + Android'de çalışan, Türkçe, koyu temalı fotoğraf düzenleyici.
+Hesap yok, temel düzenleme internetsiz. AI ya cihazda ya da izinle çevrimiçi.
+
+TEKNOLOJİ
+- Flutter + Dart: tek kod tabanı, iki platform (her birine ayrı arayüz düzeni)
+- image paketi (saf Dart): JPG/PNG/WEBP/BMP/TIFF/GIF/PSD okuma-yazma
+- SQLite: proje listesi ve ayarlar; projeler uygulamanın kendi klasöründe (JSON + görseller)
+- GitHub Actions: her güncellemede otomatik test + Setup.exe + taşınabilir ZIP + APK
+
+ÖNEMLİ KARARLAR
+1) Tahribatsız düzenleme: orijinal fotoğraf hiç değişmez, sadece ayarlar saklanır.
+   Geri al/yinele = ayar kopyalarından oluşan bir yığın.
+2) Ekran = dosya: renk ayarları tek bir renk matrisine çevrilir; ekranda GPU'da,
+   kaydederken aynı sayılarla uygulanır. Katmanlar iki yerde de aynı kodla çizilir.
+3) Donmayan arayüz: ağır işler arka plan iş parçacıklarında (isolate).
+   Ekranda küçük kopya, kaydederken tam çözünürlük. 24 MP görsel ~3,5 sn'de açılır.
+4) Kendi WebP kodlayıcım: önce Python'da yazıp doğruladım, sonra Dart'a taşıdım.
+5) Gizlilik: çevrimiçi AI'dan önce her seferinde izin penceresi. "Gönderme" denirse
+   tek istek bile gitmez (testle kanıtlı). API anahtarı kodda yok.
+
+AI DÜRÜSTLÜĞÜ
+- "Yerel" araçlar (nesne silme, düz arka plan kaldırma, iyileştirme, stiller,
+  Türkçe komut) klasik görüntü işleme algoritmalarıdır, yapay zekâ değildir.
+- Gerçek AI: Hugging Face ve remove.bg, kullanıcının kendi ücretsiz anahtarıyla.
+
+TEST
+- 64 birim/arayüz testi, derlenmiş EXE'de 33 kontrollü kendi kendini sınama
+- Uçtan uca test Windows'ta ve Android 14 emülatöründe geçti
+- Arayüz testi gerçek bir taşma hatasını yakaladı, düzelttim
+
+SINIRLAMALAR
+PSD katmanları ayrı açılmaz; RAW'da gömülü önizleme kullanılır; GIF animasyonu
+korunmaz; HEIC yok; çevrimiçi AI sahte sunucuyla test edildi; EXE/APK kalıcı imzasız.
+
+PIXELSHIFT — Furkan tarafından geliştirildi.
