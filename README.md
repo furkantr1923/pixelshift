@@ -7,7 +7,6 @@
 **Türkçe, koyu temalı, çevrimdışı çalışan profesyonel fotoğraf düzenleyici**
 Windows 10/11 · Android · Flutter
 
-[![PIXELSHIFT CI](https://github.com/furkantr1923/pixelshift/actions/workflows/build.yml/badge.svg)](https://github.com/furkantr1923/pixelshift/actions/workflows/build.yml)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-7C5CFF)
 ![Flutter](https://img.shields.io/badge/Flutter-3.27-22D3EE)
 ![Lisans](https://img.shields.io/badge/lisans-tüm%20hakları%20saklıdır-lightgrey)
@@ -73,7 +72,7 @@ PIXELSHIFT, yeni başlayanların temel işlemleri saniyeler içinde yapabildiği
 
 ## İndirme
 
-[Releases](https://github.com/furkantr1923/pixelshift/releases) sayfasından:
+Derlenmiş paketler [`builds`](https://github.com/furkantr1923/pixelshift/tree/builds) dalındadır:
 
 | Dosya | Açıklama |
 |---|---|
@@ -129,7 +128,6 @@ Gereksinimler: Flutter 3.27.x, Windows için Visual Studio 2022 (C++ masaüstü)
 | Uçtan uca (`integration_test/`) | Windows ve Android 14 emülatöründe içe aktar → düzenle → katman → yerel AI → kaydet → yeniden aç → dışa aktar |
 | Kendi kendini sınama | Derlenmiş `pixelshift.exe --self-test` ile gerçek ikili dosyada kodlayıcılar, büyük görsel, proje sistemi, GPU birleştirme, gizlilik |
 
-Son test raporu: [docs/TEST_RAPORU.md](docs/TEST_RAPORU.md)
 
 ## Bilinen sınırlamalar
 
